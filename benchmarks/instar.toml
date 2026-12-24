@@ -1,0 +1,17 @@
+roblox = "plugin"
+
+[lint]
+preset = "none"
+almost_swapped = "warn"
+bad_string_escape = "warn"
+constant_table_comparison = "warn"
+empty_loop = "warn"
+if_same_then_else = "warn"
+duplicate_condition = "warn"
+manual_table_clone = "warn"
+mixed_table = "warn"
+must_use = "warn"
+parenthesized_conditions = "warn"
+type_check_inside_call = "warn"
+local_shadow = "warn"
+unused_variable = "warn"

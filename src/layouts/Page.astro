@@ -1,0 +1,167 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+
+import Copy from "../components/Copy.astro";
+
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const repository = "https://github.com/instar-luau/instar";
+const project = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: "Instar",
+  url: Astro.site,
+  description,
+  codeRepository: repository,
+  license: `${repository}/blob/main/LICENSE`,
+  programmingLanguage: "Rust",
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#081817" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/instar.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/instar.png", Astro.site)} />
+    <meta property="og:image:alt" content="Instar logo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Instar" />
+    {Astro.url.pathname === "/" && (
+      <script type="application/ld+json" set:html={JSON.stringify(project)} />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="wrap">
+      <a class="brand" href="/">
+        <img src="/instar.svg" alt="" width="64" height="64" />
+        Instar
+      </a>
+      <nav aria-label="Main">
+        <a href="/docs/">Docs</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/changelog/">Changelog</a>
+        <a href={repository}>
+          GitHub <ArrowUpRight size="1em" aria-hidden="true" />
+        </a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <Copy />
+    <footer>
+      <div class="wrap">
+        <div>
+          <strong>Instar</strong>
+          <a href="/docs/">Documentation</a>
+          <a href={repository}>GitHub</a>
+          <a href={`${repository}/releases`}>Releases</a>
+          <a href={project.license}>MIT license</a>
+        </div>
+        <div>
+          <strong>Luau grammars</strong>
+          <a href="https://github.com/0hirume/tree-sitter-luau">Tree-sitter</a>
+          <a href="https://github.com/instar-luau/textmate-luau">TextMate</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header,
+  nav,
+  header a {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding-block: 1rem;
+  }
+  header a {
+    color: var(--ink);
+    text-decoration: none;
+    gap: 0.15em;
+  }
+  nav {
+    gap: clamp(0.75rem, 3vw, 2rem);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  nav a {
+    min-height: 2.75rem;
+  }
+  .brand {
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    gap: 0.25em;
+  }
+  img {
+    width: 1.32em;
+    height: 1.32em;
+    margin-left: -0.12em;
+  }
+  footer {
+    margin-top: auto;
+    border-top: 1px solid var(--separator);
+    background: #061210;
+    padding-block: 2rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  footer div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+  footer .wrap {
+    justify-content: space-between;
+  }
+  footer a {
+    color: var(--quiet);
+    text-decoration: none;
+  }
+  footer a:hover {
+    color: var(--mint);
+    text-decoration: underline;
+  }
+  @media (max-width: 60rem) {
+    footer .wrap > div {
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    footer .wrap {
+      justify-content: flex-start;
+      gap: 2rem min(12vw, 8rem);
+    }
+  }
+  @media (max-width: 24rem) {
+    nav {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

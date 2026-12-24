@@ -1,0 +1,28 @@
+{
+  "name": "instar-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "benchmark": "bun benchmarks/run.ts",
+    "format": "oxfmt src benchmarks *.ts *.json",
+    "lint": "oxlint src benchmarks *.ts",
+    "typecheck": "astro check",
+    "check": "bun run format --check && bun run lint && bun run typecheck"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@lucide/astro": "^1.94.0",
+    "@types/node": "26",
+    "astro": "^7.5.2",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "6"
+  }
+}

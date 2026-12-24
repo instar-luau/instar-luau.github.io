@@ -1,0 +1,90 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  names: string[];
+}
+const { id, label, names } = Astro.props;
+---
+
+<div class="toolbar">
+  <div role="tablist" aria-label={label}>
+    {names.map((name, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${id}-tab-${name}`}
+        aria-controls={`${id}-${name}`}
+        aria-selected={index === 0}
+        tabindex={index === 0 ? 0 : -1}
+      >
+        {name}
+      </button>
+    ))}
+  </div>
+  <slot />
+</div>
+<script>
+  for (const list of document.querySelectorAll('[role="tablist"]')) {
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    function activate(active: HTMLButtonElement) {
+      for (const tab of tabs) {
+        const selected = tab === active;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")!)!.hidden = !selected;
+      }
+      active.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (event) => {
+        const targets: Record<string, number> = {
+          Home: 0,
+          End: tabs.length - 1,
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        };
+        const target = targets[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        activate(tabs[target]);
+      });
+    });
+  }
+</script>
+<style>
+  .toolbar,
+  [role="tablist"] {
+    display: flex;
+    align-items: center;
+  }
+  .toolbar {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+  }
+  [role="tablist"] {
+    gap: clamp(0.5rem, 2.5vw, 1.75rem);
+  }
+  button {
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    min-height: 2.75rem;
+    padding: 0 0.25em 0.35em;
+    border-bottom: 0.15em solid transparent;
+  }
+  button:hover,
+  button[aria-selected="true"] {
+    color: var(--mint);
+  }
+  button[aria-selected="true"] {
+    font-weight: 600;
+    border-color: currentColor;
+  }
+  @container (max-width: 24rem) {
+    button {
+      padding-inline: 0;
+    }
+  }
+</style>

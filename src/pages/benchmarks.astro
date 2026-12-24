@@ -1,0 +1,145 @@
+---
+import { command, editing, report } from "../benchmarks";
+import Bars from "../components/Bars.astro";
+import Guide from "../layouts/Guide.astro";
+
+const organization = "https://github.com/instar-luau";
+const { projects } = report;
+
+const sections = [
+  {
+    slug: "type-checking",
+    text: "Type checking",
+    description:
+      "Both tools use Luau's new type solver and types for the whole Roblox API. luau-lsp needs a sourcemap from Rojo, so making it is part of its time. Instar checks files in parallel, while luau-lsp checks one at a time. That is faster, but uses more memory because several files are in memory at once.",
+    entries: projects.map((project) => command(project, "check")),
+  },
+  {
+    slug: "linting",
+    text: "Linting",
+    description:
+      "All three linters run only the 13 rules that they have in common. On a project as small as Fusion, much of the time is startup, and Instar takes longer to start because it includes Luau's type checker.",
+    entries: projects.map((project) => command(project, "lint")),
+  },
+  {
+    slug: "formatting",
+    text: "Formatting",
+    description:
+      "Each formatter checks files that it has already formatted, which is what happens in CI. Larvae leaves one file in Fusion and five in Adonis as they were, because it cannot format them.",
+    entries: projects.map((project) => command(project, "format")),
+  },
+  {
+    slug: "first-hover",
+    text: "First hover",
+    description:
+      "From starting the language server to a hover with a type. Rojo runs next to luau-lsp, as it does in VS Code, and counts toward its memory here and below.",
+    entries: projects.map((project) => editing(project, "opening")),
+  },
+  {
+    slug: "completion",
+    text: "Completion",
+    description: "From typing a dot after a module to the list of its members.",
+    entries: projects.map((project) => editing(project, "completion")),
+  },
+  {
+    slug: "errors-while-typing",
+    text: "Errors while typing",
+    description: "From typing a mistake to seeing its type error.",
+    entries: projects.map((project) => editing(project, "error")),
+  },
+];
+
+const headings = [
+  ...sections.map(({ slug, text }) => ({ depth: 2, slug, text })),
+  { depth: 2, slug: "method", text: "Method" },
+  { depth: 2, slug: "run-it-yourself", text: "Run it yourself" },
+];
+---
+
+<Guide
+  headings={headings}
+  frontmatter={{
+    description:
+      "How fast Instar checks, lints, formats, and completes Luau code, and how much memory it uses, compared with luau-lsp, Larvae, Selene, and StyLua.",
+  }}
+>
+  <p>
+    Median time and peak memory on two open-source Roblox projects, measured on {report.date}.
+    Shorter is faster.
+  </p>
+  {sections.map(({ slug, text, description, entries }) => (
+    <section>
+      <h2 id={slug}>{text}</h2>
+      <p>{description}</p>
+      {projects.map(({ name, files }, index) => (
+        <div class="chart">
+          <h3>
+            {name} <span>{files.toLocaleString("en")} files</span>
+          </h3>
+          <Bars entries={entries[index] ?? []} />
+        </div>
+      ))}
+    </section>
+  ))}
+  <section>
+    <h2 id="method">Method</h2>
+    <ul>
+      <li>
+        <strong>Machine:</strong>{" "}
+        {`${report.processor}, ${report.threads} threads, ${Math.round(report.memory / 2 ** 30)} GiB of memory, Linux.`}
+      </li>
+      <li>
+        <strong>Commands:</strong> each one runs 20 times after 3 warm-up runs, taking turns with
+        the other tools. Memory comes from a separate run.
+      </li>
+      <li>
+        <strong>Editor:</strong> 20 edits in each of 5 new sessions, with one open file. Both
+        servers get the same requests.
+      </li>
+      <li>
+        <strong>Settings:</strong> every tool gets the same files. Formatter and linter settings of
+        the projects are removed.
+      </li>
+      <li>
+        <strong>Versions:</strong>{" "}
+        {`${Object.entries(report.tools)
+          .map(([tool, version]) => `${tool} ${version}`)
+          .join(", ")}.`}
+      </li>
+      <li>
+        <strong>Projects:</strong>{" "}
+        {projects.map(({ name, repository: source, revision }, index) => (
+          <Fragment>
+            {index > 0 && " and "}
+            <a href={`${source}/tree/${revision}`}>{name}</a>
+          </Fragment>
+        ))}
+        .
+      </li>
+    </ul>
+  </section>
+  <section>
+    <h2 id="run-it-yourself">Run it yourself</h2>
+    <p>
+      On Linux, install Bun and clone{" "}
+      <a href={`${organization}/instar-luau.github.io`}>this website</a>. Then run the benchmarks
+      from its folder with the path to an Instar binary. They download the other tools and the
+      projects, and write the numbers on this page.
+    </p>
+    <pre><code>bun install{"\n"}bun run benchmark /path/to/instar</code></pre>
+  </section>
+</Guide>
+<style>
+  .chart {
+    margin-top: 1.25rem;
+  }
+  .chart h3 {
+    margin: 0 0 0.25rem;
+  }
+  .chart h3 span {
+    margin-left: 0.35rem;
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+</style>

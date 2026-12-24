@@ -1,0 +1,177 @@
+---
+import { CircleAlert, File } from "@lucide/astro";
+
+import Tabs from "./Tabs.astro";
+const tools = ["Check", "Lint", "Format"];
+---
+
+<div class="example">
+  <Tabs id="example" label="Luau examples" names={tools}>
+    <span class="file">
+      <File aria-hidden="true" size="1.2em" />
+      score.luau
+    </span>
+  </Tabs>
+  {tools.map((tool, index) => (
+    <div
+      id={`example-${tool}`}
+      role="tabpanel"
+      aria-labelledby={`example-tab-${tool}`}
+      tabindex="0"
+      hidden={index !== 0}
+    >
+      <ol>
+        <li>
+          <code>
+            <b>local function</b> double<span>(points: </span>
+            <i>number</i>
+            <span>): </span>
+            <i>number</i>
+          </code>
+        </li>
+        <li>
+          <code class="indent">
+            <b>return</b> points <span>*</span> <i>2</i>
+          </code>
+        </li>
+        <li>
+          <code>
+            <b>end</b>
+          </code>
+        </li>
+        <li aria-hidden="true"></li>
+        {tool === "Check" && (
+          <li>
+            <code>
+              double<span>(</span>
+              <b class="invalid">"10"</b>
+              <span>)</span>
+            </code>
+            <span class="diagnostic">
+              <CircleAlert size="1.12em" aria-hidden="true" />
+              Expected number, got string
+            </span>
+          </li>
+        )}
+        {tool === "Lint" && (
+          <li>
+            <code>
+              <b>local</b> <span class="invalid">score</span> = double(<i>10</i>)
+            </code>
+            <span class="diagnostic">
+              <CircleAlert size="1.12em" aria-hidden="true" />
+              Unused variable: score
+            </span>
+          </li>
+        )}
+        {tool === "Format" && (
+          <li>
+            <code>
+              <span class="before">print(double( 10 ))</span> <b>print(double(10))</b>
+            </code>
+          </li>
+        )}
+      </ol>
+    </div>
+  ))}
+</div>
+<style>
+  .example {
+    container-type: inline-size;
+  }
+  .file,
+  .diagnostic {
+    display: flex;
+    align-items: center;
+  }
+  .file {
+    gap: 0.4em;
+    font: 0.875rem var(--mono);
+    padding-bottom: 0.4em;
+    color: var(--ink);
+  }
+  ol {
+    list-style: none;
+    padding: 1.25rem 0 0;
+    margin: 0;
+    counter-reset: line;
+    font: clamp(0.875rem, 3.2cqi, 1rem) / 1.6 var(--mono);
+  }
+  li {
+    counter-increment: line;
+    position: relative;
+    padding-left: 3.5ch;
+    min-height: 1lh;
+  }
+  li::before {
+    content: counter(line);
+    position: absolute;
+    left: 0;
+    width: 1.1em;
+    text-align: right;
+    color: var(--quiet);
+    font-size: 0.8em;
+    line-height: 2;
+  }
+  code {
+    overflow-wrap: anywhere;
+  }
+  b {
+    color: var(--mint);
+    font-weight: inherit;
+  }
+  i {
+    font-style: normal;
+    color: var(--sage);
+  }
+  span {
+    color: var(--quiet);
+  }
+  .indent {
+    padding-left: 4ch;
+  }
+  .invalid {
+    text-decoration: underline wavy var(--error) 0.08em;
+    text-underline-offset: 0.28em;
+  }
+  .diagnostic {
+    display: inline-flex;
+    vertical-align: middle;
+    gap: 0.8em;
+    margin-left: 1.28em;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--error);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .example:focus-within [role="tabpanel"]:not([hidden]) {
+      animation: appear 0.18s ease-out;
+    }
+    @keyframes appear {
+      from {
+        opacity: 0.6;
+        transform: translateY(0.2em);
+      }
+    }
+  }
+  .before {
+    text-decoration: line-through;
+    color: var(--error);
+    margin-right: 1em;
+  }
+  @container (max-width: 29rem) {
+    .diagnostic {
+      display: flex;
+      gap: 0.5em;
+      margin: 0.75rem 0 0;
+    }
+    .before {
+      display: block;
+    }
+  }
+  @container (max-width: 24rem) {
+    .file :global(svg) {
+      display: none;
+    }
+  }
+</style>

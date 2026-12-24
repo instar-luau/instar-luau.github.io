@@ -1,0 +1,66 @@
+---
+import { ArrowRight } from "@lucide/astro";
+
+import { command, editing, report } from "../benchmarks";
+import Bars from "./Bars.astro";
+
+const project = report.projects.find(({ name }) => name === "Adonis")!;
+
+const charts = [
+  { title: "Type checking", entries: command(project, "check") },
+  { title: "Linting", entries: command(project, "lint") },
+  { title: "Formatting", entries: command(project, "format") },
+  { title: "Completion while typing", entries: editing(project, "completion") },
+];
+---
+
+<section aria-labelledby="benchmarks">
+  <h2 id="benchmarks">Benchmarks</h2>
+  <p>
+    Median time and peak memory on <a href={project.repository}>{project.name}</a>, a Roblox admin
+    system with {project.files.toLocaleString("en")} files. Shorter is faster.
+  </p>
+  <div class="charts">
+    {charts.map(({ title, entries }) => (
+      <div>
+        <h3>{title}</h3>
+        <Bars entries={entries} />
+      </div>
+    ))}
+  </div>
+  <a class="more" href="/benchmarks/">
+    All results and method <ArrowRight size="1em" aria-hidden="true" />
+  </a>
+</section>
+<style>
+  section {
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-block-start: 1px solid var(--rule);
+  }
+  p {
+    color: var(--quiet);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    margin-top: 1.5rem;
+  }
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1.5rem;
+    text-decoration: none;
+  }
+  .more:hover {
+    text-decoration: underline;
+  }
+</style>

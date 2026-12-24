@@ -1,0 +1,121 @@
+---
+import { ChevronDown, Terminal } from "@lucide/astro";
+---
+
+<div>
+  <details name="editor" open>
+    <summary>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          fill-rule="evenodd"
+          d="M23 3 17 1 7 9 3 6 1 7v10l2 1 4-3 10 8 6-2zM16 7v10l-6-5zM3 9l2 3-2 3z"
+        />
+      </svg>
+      VS Code
+      <ChevronDown aria-hidden="true" />
+    </summary>
+    <p>
+      Install Instar from the{" "}
+      <a href="https://marketplace.visualstudio.com/items?itemName=Instar.instar">
+        Visual Studio Marketplace
+      </a>{" "}
+      or <a href="https://open-vsx.org/extension/Instar/instar">Open VSX</a>. Open a{" "}
+      <code>.luau</code> file in a trusted workspace to start the bundled language server.
+    </p>
+  </details>
+  <details name="editor">
+    <summary>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M2 5 7 1v22l-5-4zM17 1l5 4v14l-5 4z" />
+        <path d="M7 1l10 13v9L7 10z" opacity=".78" />
+      </svg>
+      Neovim
+      <ChevronDown aria-hidden="true" />
+    </summary>
+    <p>
+      In Neovim 0.11+, put <a href="/docs/">Instar</a> on your <code>PATH</code> and add the{" "}
+      <a href="/docs/editors/#neovim">Luau language server configuration</a> to{" "}
+      <code>init.lua</code>. Open a Luau file and run <code>:checkhealth vim.lsp</code> to check the
+      connection.
+    </p>
+  </details>
+  <details name="editor">
+    <summary>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2 5 6 2h16v4L6 22H2v-4L14 6H2zM2 6h20M2 18h20v1l-4 3H6M6 18h16M7 10l-5-4M17 14l5 4" />
+      </svg>
+      Zed
+      <ChevronDown aria-hidden="true" />
+    </summary>
+    <p>
+      Install Rust with <a href="https://rustup.rs/">rustup</a> and clone{" "}
+      <a href="https://github.com/instar-luau/instar">Instar</a>. Run{" "}
+      <strong>zed: install dev extension</strong> from the command palette and select{" "}
+      <code>editors/zed</code> in your clone.
+    </p>
+  </details>
+  <details name="editor">
+    <summary>
+      <Terminal aria-hidden="true" />
+      Helix and Mitos
+      <ChevronDown aria-hidden="true" />
+    </summary>
+    <p>
+      <a href="/docs/">Install Instar</a> on your <code>PATH</code>. In <code>languages.toml</code>,{" "}
+      <a href="/docs/editors/#helix-and-mitos">set the Luau server</a> to run{" "}
+      <code>instar server</code>.
+    </p>
+  </details>
+</div>
+<style>
+  details + details {
+    border-top: 1px solid var(--separator);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-block: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  details[open] summary {
+    color: var(--mint);
+  }
+  summary :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: var(--sage);
+  }
+  summary :global(svg:last-child) {
+    margin-left: auto;
+    width: 1.1rem;
+    color: currentColor;
+  }
+  details[open] summary :global(svg:last-child) {
+    transform: rotate(180deg);
+  }
+  p {
+    color: var(--quiet);
+    line-height: 1.65;
+    padding: 0 0 1.25rem 2.2rem;
+    max-width: 66ch;
+    overflow-wrap: anywhere;
+  }
+  code,
+  strong {
+    color: var(--ink);
+  }
+</style>

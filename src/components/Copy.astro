@@ -1,0 +1,75 @@
+---
+import { Copy } from "@lucide/astro";
+---
+
+<template id="copy-controls">
+  <button type="button" aria-label="Copy code">
+    <Copy size="1.1rem" aria-hidden="true" />
+  </button>
+  <output></output>
+</template>
+<script>
+  const controls = document.querySelector<HTMLTemplateElement>("#copy-controls")!;
+  for (const block of document.querySelectorAll<HTMLElement>(".command, article pre")) {
+    const code = block.querySelector("code")!;
+    const fragment = document.importNode(controls.content, true);
+    const button = fragment.querySelector("button")!;
+    const feedback = fragment.querySelector("output")!;
+    if (block instanceof HTMLPreElement) {
+      const snippet = document.createElement("div");
+      snippet.className = "snippet";
+      block.replaceWith(snippet);
+      snippet.append(block, fragment);
+    } else {
+      button.setAttribute("aria-label", "Copy install command");
+      block.append(fragment);
+    }
+    let timeout: number;
+    button.addEventListener("click", async () => {
+      window.clearTimeout(timeout);
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        feedback.value = "Copied";
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        feedback.value = "Copy the selected text manually.";
+      }
+      timeout = window.setTimeout(() => {
+        feedback.value = "";
+      }, 4000);
+    });
+  }
+</script>
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.75rem;
+    min-height: 2.75rem;
+    margin-left: auto;
+    color: var(--quiet);
+  }
+  button:hover {
+    color: var(--mint);
+  }
+  output:not(:empty) {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.25rem);
+    z-index: 1;
+    background: var(--ground);
+    border: 1px solid var(--rule);
+    border-radius: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    color: var(--mint);
+    font:
+      0.875rem/1.5 Geist,
+      sans-serif;
+    letter-spacing: normal;
+  }
+  @media (max-width: 22rem) {
+    button {
+      flex-basis: 2.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+[fmt]
+column_width = 120
+line_endings = "unix"
+indent_type = "tabs"
+indent_width = 4
+quote_style = "auto-prefer-double"
+
+[lint]
+std = "roblox"
+
+[lint.groups]
+correctness = "allow"
+suspicious = "allow"
+style = "allow"
+complexity = "allow"
+performance = "allow"
+roblox = "allow"
+
+[lint.rules]
+almost_swapped = "warn"
+bad_string_escape = "warn"
+constant_table_comparison = "warn"
+empty_loop = "warn"
+if_same_then_else = "warn"
+ifs_same_cond = "warn"
+manual_table_clone = "warn"
+mixed_table = "warn"
+must_use = "warn"
+parenthese_conditions = "warn"
+type_check_inside_call = "warn"
+shadowing = "warn"
+unused_variable = "warn"

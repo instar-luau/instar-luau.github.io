@@ -1,0 +1,89 @@
+---
+import Tabs from "./Tabs.astro";
+
+const demos = [
+  {
+    name: "Terminal",
+    file: "terminal",
+    width: 1280,
+    height: 880,
+    description:
+      "Instar finds a type error and two lint warnings in a small Roblox game, fixes one, formats the files, and rechecks as they change.",
+  },
+  {
+    name: "Editor",
+    file: "editor",
+    width: 1440,
+    height: 900,
+    description:
+      "In Mitos, Instar shows type errors and hover documentation, renames a function across files, completes a property, and imports a module.",
+  },
+];
+---
+
+<div class="demo">
+  <Tabs id="demo" label="Demos" names={demos.map(({ name }) => name)} />
+  {demos.map(({ name, file, width, height, description }, index) => (
+    <figure
+      id={`demo-${name}`}
+      role="tabpanel"
+      aria-labelledby={`demo-tab-${name}`}
+      hidden={index !== 0}
+    >
+      <video
+        src={`/${file}.mp4`}
+        poster={`/${file}.webp`}
+        width={width}
+        height={height}
+        aria-label={description}
+        controls
+        loop
+        muted
+        playsinline
+        preload="none"
+      ></video>
+      <figcaption>{description}</figcaption>
+    </figure>
+  ))}
+</div>
+<script>
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const video = target as HTMLVideoElement;
+          if (isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.4 },
+    );
+    for (const video of document.querySelectorAll("video")) observer.observe(video);
+  }
+</script>
+<style>
+  .demo {
+    container-type: inline-size;
+    margin-top: 1rem;
+  }
+  figure {
+    margin: 1.25rem 0 0;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--separator);
+    border-radius: 0.5rem;
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--quiet);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    max-width: 76ch;
+  }
+</style>

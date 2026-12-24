@@ -1,0 +1,221 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import type { MarkdownHeading } from "astro";
+
+import { guides } from "../guides";
+import Page from "./Page.astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+  frontmatter: { description: string };
+}
+const sections = Astro.props.headings.filter((heading) => heading.depth === 2);
+const current = Astro.url.pathname.replace(/\/?$/, "/");
+const index = guides.findIndex((guide) => guide.path === current);
+const { title } = guides[index];
+const next = guides[index + 1];
+---
+
+<Page title={`${title} | Instar for Luau`} description={Astro.props.frontmatter.description}>
+  <div class="wrap guide">
+    <nav aria-label="Guides">
+      {guides.map((guide) => (
+        <a href={guide.path} aria-current={guide.path === current ? "page" : undefined}>
+          {guide.title}
+        </a>
+      ))}
+    </nav>
+    <article>
+      <h1>{title}</h1>
+      {sections.length > 3 && (
+        <details>
+          <summary>On this page</summary>
+          <ul>
+            {sections.map(({ slug, text }) => (
+              <li>
+                <a href={`#${slug}`}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <slot />
+      {next && (
+        <a class="next" href={next.path}>
+          Next: {next.title}
+          <ArrowRight size="1em" aria-hidden="true" />
+        </a>
+      )}
+    </article>
+  </div>
+</Page>
+<style>
+  .guide {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: min(3vw, 2.5rem);
+    padding-block: 2em 5em;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  nav a {
+    color: var(--quiet);
+    text-decoration: none;
+    padding: 0.55em 0;
+  }
+  nav a:hover,
+  nav [aria-current] {
+    color: var(--mint);
+  }
+  nav [aria-current] {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  article {
+    color: var(--quiet);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: 0.55em;
+  }
+  h1,
+  article :global(:is(h2, strong)) {
+    color: var(--ink);
+  }
+  article :global(h2) {
+    margin: 1.7em 0 0.6em;
+  }
+  article :global(p + p) {
+    margin-top: 1em;
+  }
+  details {
+    margin-bottom: 1.5rem;
+    border-block: 1px solid var(--separator);
+  }
+  summary {
+    color: var(--ink);
+    padding-block: 0.75rem;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  details ul {
+    columns: 15rem 2;
+    list-style: none;
+    padding: 0;
+    margin-top: 0;
+  }
+  details li {
+    break-inside: avoid;
+  }
+  article :global(:is(p, ul, ol)) {
+    max-width: 76ch;
+  }
+  article :global(h3) {
+    color: var(--ink);
+    font-size: 1.2rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+  article :global(.snippet) {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    background: #24292e;
+    border: 1px solid #304743;
+    border-radius: 0.5rem;
+    margin-block: 1.25rem;
+  }
+  article :global(pre) {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    scrollbar-width: thin;
+  }
+  article :global(pre:is([data-language="sh"], [data-language="powershell"])) {
+    font-size: 0.8125rem;
+  }
+  article :global(.snippet pre) {
+    flex: 1;
+    min-width: 0;
+    padding-inline-end: 0.25rem;
+  }
+  article :global(table) {
+    display: block;
+    overflow-x: auto;
+    margin-block: 1.25rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: normal;
+  }
+  article :global(:is(td, th)) {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--separator);
+  }
+  article :global(th) {
+    color: var(--ink);
+    font-weight: 600;
+    background: #102523;
+  }
+  article :global(td:last-child) {
+    min-width: 11rem;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  article :global(td:nth-child(n + 3):last-child) {
+    min-width: 15rem;
+  }
+  article :global(td:not(:last-child) code) {
+    white-space: nowrap;
+  }
+  article :global(:not(pre) > code) {
+    color: var(--ink);
+    font-size: 0.94em;
+  }
+  article :global(li) {
+    margin-bottom: 0.5em;
+  }
+  .next {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5em;
+    margin-top: 2.5em;
+    padding-top: 1em;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 52rem) {
+    .guide {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 0.5em;
+      gap: 2rem;
+    }
+    nav {
+      position: static;
+      max-height: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-bottom: 0.85em;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav a {
+      padding: 0.7em 0;
+    }
+  }
+</style>

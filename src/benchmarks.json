@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-24",
+  "processor": "AMD Ryzen 5 9600X 6-Core Processor",
+  "threads": 12,
+  "memory": 32714792960,
+  "tools": {
+    "luau-lsp": "1.71.0",
+    "Larvae": "0.11.0",
+    "Selene": "0.33.0",
+    "StyLua": "2.7.0",
+    "Rojo": "7.8.1"
+  },
+  "projects": [
+    {
+      "name": "Fusion",
+      "repository": "https://github.com/dphfox/Fusion",
+      "revision": "2790f7b6272bdf7cd0bbfee259a2f9d79ea20810",
+      "files": 114,
+      "results": {
+        "check": {
+          "Instar": {
+            "time": 67.1766764999993,
+            "memory": 112119808
+          },
+          "luau-lsp": {
+            "time": 453.99227149999933,
+            "memory": 88506368
+          }
+        },
+        "lint": {
+          "Instar": {
+            "time": 3.9581840000028023,
+            "memory": 26820608
+          },
+          "Larvae": {
+            "time": 2.3433804999986023,
+            "memory": 13086720
+          },
+          "Selene": {
+            "time": 30.890699000003224,
+            "memory": 40087552
+          }
+        },
+        "format": {
+          "Instar": {
+            "time": 3.932120000001305,
+            "memory": 28966912
+          },
+          "Larvae": {
+            "time": 2.9699054999982764,
+            "memory": 15204352
+          },
+          "StyLua": {
+            "time": 42.004619000003004,
+            "memory": 68526080
+          }
+        },
+        "editor": {
+          "Instar": {
+            "opening": 30.04264900000271,
+            "completion": 1.3021475000023202,
+            "error": 3.184868500000448,
+            "memory": 95514624
+          },
+          "luau-lsp": {
+            "opening": 309.2306749999989,
+            "completion": 3.9903290000002016,
+            "error": 3.953095000000758,
+            "memory": 142098432
+          }
+        }
+      }
+    },
+    {
+      "name": "Adonis",
+      "repository": "https://github.com/Epix-Incorporated/Adonis",
+      "revision": "a19a75724eb0046015fc95260c5cbd9869f4e6e5",
+      "files": 459,
+      "results": {
+        "check": {
+          "Instar": {
+            "time": 1904.566243500005,
+            "memory": 486514688
+          },
+          "luau-lsp": {
+            "time": 5336.979894000004,
+            "memory": 286957568
+          }
+        },
+        "lint": {
+          "Instar": {
+            "time": 9.2174529999902,
+            "memory": 41783296
+          },
+          "Larvae": {
+            "time": 11.781332500002463,
+            "memory": 32899072
+          },
+          "Selene": {
+            "time": 240.53569550001703,
+            "memory": 195973120
+          }
+        },
+        "format": {
+          "Instar": {
+            "time": 10.005160500004422,
+            "memory": 49135616
+          },
+          "Larvae": {
+            "time": 21.127362000013818,
+            "memory": 53276672
+          },
+          "StyLua": {
+            "time": 473.4365960000141,
+            "memory": 425324544
+          }
+        },
+        "editor": {
+          "Instar": {
+            "opening": 44.419011999998474,
+            "completion": 2.417173499998171,
+            "error": 4.796205499980715,
+            "memory": 148930560
+          },
+          "luau-lsp": {
+            "opening": 340.0658199999889,
+            "completion": 6.76527899998473,
+            "error": 6.487137000018265,
+            "memory": 194875392
+          }
+        }
+      }
+    }
+  ]
+}
