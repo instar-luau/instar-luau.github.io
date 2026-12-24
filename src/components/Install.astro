@@ -1,0 +1,75 @@
+---
+import Tabs from "./Tabs.astro";
+
+const methods = [
+  {
+    name: "Windows",
+    prompt: ">",
+    command: "irm https://instar-luau.github.io/install.ps1 | iex",
+  },
+  {
+    name: "macOS and Linux",
+    prompt: "$",
+    command: "curl -LsSf https://instar-luau.github.io/install.sh | sh",
+  },
+  {
+    name: "mise",
+    prompt: "$",
+    command: "mise use github:instar-luau/instar",
+  },
+];
+---
+
+<div class="install">
+  <Tabs id="install" label="Installation methods" names={methods.map(({ name }) => name)} />
+  {methods.map(({ prompt, command }, index) => (
+    <div
+      id={`install-${index}`}
+      class="command"
+      role="tabpanel"
+      aria-labelledby={`install-tab-${index}`}
+      data-prompt={prompt}
+      hidden={index !== 0}
+    >
+      <code>{command}</code>
+    </div>
+  ))}
+</div>
+<script>
+  if (!navigator.userAgent.includes("Windows")) {
+    document.querySelector<HTMLButtonElement>("#install-tab-1")!.click();
+  }
+</script>
+<style>
+  .install {
+    container-type: inline-size;
+    margin-top: 1.25rem;
+  }
+  .command {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-top: 0.75rem;
+    min-height: 2.875rem;
+    background: #102523;
+    border: 1px solid #304743;
+    border-radius: 0.44em;
+    padding-inline-start: 0.75rem;
+    gap: 0.5rem;
+    font: clamp(0.75rem, (100cqi - 5.25rem) / 34, 0.875rem) / 1.5 var(--mono);
+  }
+  .command[hidden] {
+    display: none;
+  }
+  .command::before {
+    content: attr(data-prompt);
+    color: var(--mint);
+  }
+  code {
+    min-width: 0;
+    user-select: all;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+</style>

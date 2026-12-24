@@ -1,5 +1,5 @@
 export const guides = [
-  { title: "Install Instar", path: "/docs/" },
+  { title: "Get started", path: "/docs/" },
   { title: "Command line", path: "/docs/cli/" },
   { title: "Type checking", path: "/docs/check/" },
   { title: "Linting", path: "/docs/lint/" },

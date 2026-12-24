@@ -14,9 +14,9 @@ const tools = ["Check", "Lint", "Format"];
   </Tabs>
   {tools.map((tool, index) => (
     <div
-      id={`example-${tool}`}
+      id={`example-${index}`}
       role="tabpanel"
-      aria-labelledby={`example-tab-${tool}`}
+      aria-labelledby={`example-tab-${index}`}
       tabindex="0"
       hidden={index !== 0}
     >

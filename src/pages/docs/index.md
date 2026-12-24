@@ -5,26 +5,26 @@ description: Install the Instar CLI on macOS, Linux, or Windows, then check, lin
 
 Instar checks types, lints, and formats [Luau](https://luau.org/) files. Choose one installation method for the command line. For VS Code, the [Instar extension](/docs/editors/#vs-code) includes the language server.
 
+## Windows
+
+Run in PowerShell:
+
+```powershell
+irm https://instar-luau.github.io/install.ps1 | iex
+```
+
+## macOS and Linux
+
+```sh
+curl -LsSf https://instar-luau.github.io/install.sh | sh
+```
+
 ## mise
 
 From your project folder, run:
 
 ```sh
 mise use github:instar-luau/instar
-```
-
-## macOS and Linux
-
-```sh
-curl -LsSf 'https://instar-luau.github.io/install.sh' | sh
-```
-
-## Windows
-
-Run in PowerShell:
-
-```powershell
-irm 'https://instar-luau.github.io/install.ps1' | iex
 ```
 
 ## Download an archive

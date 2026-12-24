@@ -23,11 +23,11 @@ const demos = [
 
 <div class="demo">
   <Tabs id="demo" label="Demos" names={demos.map(({ name }) => name)} />
-  {demos.map(({ name, file, width, height, description }, index) => (
+  {demos.map(({ file, width, height, description }, index) => (
     <figure
-      id={`demo-${name}`}
+      id={`demo-${index}`}
       role="tabpanel"
-      aria-labelledby={`demo-tab-${name}`}
+      aria-labelledby={`demo-tab-${index}`}
       hidden={index !== 0}
     >
       <video
