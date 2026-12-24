@@ -49,9 +49,9 @@ end
 double("10")
 ```
 
-Run `instar check --mode strict score.luau`. The argument `"10"` is a string. Change the call to `double(10)` and run the same check again.
+Run `instar check --mode strict score.luau`. It reports an error because `"10"` is a string. Change the call to `double(10)` and the error goes away.
 
-To check the entire project, run these commands from its root. Each reports problems without rewriting files.
+These commands check the whole project without changing any files:
 
 ```sh
 instar check
@@ -59,15 +59,13 @@ instar lint
 instar format --check
 ```
 
-## Set up your workspace
+## Next steps
 
-- **Command line:** Run `instar check src --watch` while you work. The [CLI reference](/docs/cli/) covers input paths, JSON output, CI, and exit codes.
-- **Configuration:** Put shared options in [instar.toml](/docs/configuration/). Instar also reads `.luaurc` or `.config.luau` for native Luau settings.
-- **Editors:** Follow the [setup instructions](/docs/editors/) for VS Code, Neovim, Zed, Helix, or Mitos. Other LSP clients can run [instar server](/docs/server/).
-- **Roblox:** Open the root folder of your game. Instar finds the [Rojo](/docs/roblox/) `*.project.json` of every place in it and loads Roblox types automatically.
-
-Watch the [command line and editor demos](/#demos).
+- [Set up your editor](/docs/editors/).
+- [Change the settings](/docs/configuration/) with an `instar.toml`.
+- [Use Instar with Roblox and Rojo](/docs/roblox/).
+- [Run it in CI](/docs/cli/#continuous-integration-and-exit-codes).
 
 ## Project and license
 
-Instar is [MIT licensed](https://github.com/instar-luau/instar/blob/main/LICENSE). Its Luau tooling builds on ideas from [luau-lsp](https://github.com/JohnnyMorganz/luau-lsp), [StyLua](https://github.com/JohnnyMorganz/StyLua), [Selene](https://github.com/Kampfkarren/selene) and [Larvae](https://github.com/larvae-luau/larvae).
+Instar is [MIT licensed](https://github.com/instar-luau/instar/blob/main/LICENSE). Its Luau tooling builds on ideas from [luau-lsp](https://github.com/JohnnyMorganz/luau-lsp), [StyLua](https://github.com/JohnnyMorganz/StyLua), [Selene](https://github.com/Kampfkarren/selene), and [Larvae](https://github.com/larvae-luau/larvae).

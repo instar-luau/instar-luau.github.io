@@ -3,7 +3,7 @@ layout: ../../layouts/Guide.astro
 description: Connect a Luau editor to the Instar language server over LSP for completion, diagnostics, navigation, and formatting.
 ---
 
-Instar provides diagnostics, completion, navigation, rename, and formatting while you edit Luau. Start with the [editor instructions](/docs/editors/) for VS Code, Neovim, Zed, Helix, or Mitos.
+For VS Code, Neovim, Zed, Helix, and Mitos, follow the [editor setup](/docs/editors/). This page covers other editors and the server's features.
 
 ## Other LSP clients
 

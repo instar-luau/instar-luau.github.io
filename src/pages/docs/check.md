@@ -39,10 +39,10 @@ instar check src --exclude "src/generated/**"
 
 If the editor and terminal report different diagnostics, run `instar settings` on the file and compare the [editor settings](/docs/configuration/#editor-settings).
 
-## Machine-readable diagnostics
+## JSON output
+
+`--json` prints one finding per line. Use `-` as the path to check code from standard input.
 
 ```sh
 instar check --json
 ```
-
-Read one JSON finding per line from standard output. Use `-` as the input path to check code from standard input.

@@ -14,7 +14,7 @@ ${guides.map(({ title, path }) => `- [${title}](${new URL(path, site)})`).join("
 ## Reference
 
 - [Instar source](https://github.com/instar-luau/instar)
-- [Language server settings](${new URL("/docs/configuration/#lsp-settings", site)})
-- [Module resolution](${new URL("/docs/configuration/#module-resolution", site)})
-- [Rule parameters](${new URL("/docs/configuration/#rule-parameters", site)})
+- [Editor settings](${new URL("/docs/configuration/#editor-settings", site)})
+- [Import settings](${new URL("/docs/configuration/#imports", site)})
+- [Rule options](${new URL("/docs/configuration/#rule-options", site)})
 `);

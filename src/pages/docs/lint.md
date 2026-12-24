@@ -9,13 +9,11 @@ Use `instar lint` to look for problems such as unused variables. To run just one
 instar lint src --rule unused_variable
 ```
 
-In this example, the program computes a score and never reads it:
+It reports `score` here, because nothing reads it:
 
 ```luau
 local score = 10 * 2
 ```
-
-If the value should appear in the output, add `print(score)`. If the calculation serves no purpose, remove the assignment.
 
 ## Preview fixes
 

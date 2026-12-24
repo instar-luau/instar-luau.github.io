@@ -14,15 +14,6 @@ Run `instar` from the root of your Luau project. Use `instar --help` to list com
 | [instar settings](#settings)   | Show the settings of a file and where they come from.             |
 | [instar assets](#assets)       | Manage the configuration schema, declarations, and documentation. |
 
-Run each command separately. The second keeps watching `src` until you press `Ctrl+C`. The third prints one JSON finding per line, and the last checks formatting without changing files.
-
-```sh
-instar check
-instar check src --watch
-instar lint --json
-instar format --check
-```
-
 ## Inputs and paths
 
 `check`, `lint`, and `format` accept files, folders, quoted globs, and `-` for standard input. Without a path they start at the project root, which defaults to the current folder. Quote globs so Instar receives the pattern itself.
@@ -126,7 +117,7 @@ instar settings src/main.luau
 
 ## Assets
 
-Use `instar assets` to connect a TOML editor to the published schema, generate local files, or refresh cached documentation. Choose the command that matches your TOML tool:
+To get completion and validation for `instar.toml` in your editor, run the command for your TOML tool:
 
 ```sh
 instar assets --associate tombi
@@ -163,7 +154,7 @@ instar assets --generate schema --output assets
 
 ## Continuous integration and exit codes
 
-A read-only CI run can use these three steps. Have the runner check each command's exit status:
+These steps check a project without changing it. Each fails when it finds a problem:
 
 ```sh
 instar check --mode strict
