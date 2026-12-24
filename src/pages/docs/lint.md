@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Run Instar's Luau linter, select rules, preview automatic fixes, and set a warning limit for CI.
 ---
 
 Use `instar lint` to look for problems such as unused variables. To run just one rule on a folder, put the path before `--rule`:

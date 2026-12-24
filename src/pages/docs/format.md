@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Preview Luau formatting changes with Instar, format files in place, and check formatting in CI.
 ---
 
 Run `instar format --preview` to see a diff. For example, the formatter removes the extra spaces in `print(double( 10 ))`:

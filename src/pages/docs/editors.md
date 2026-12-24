@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Set up Instar for Luau in VS Code, Neovim, Zed, Helix, or Mitos.
 ---
 
 ## VS Code

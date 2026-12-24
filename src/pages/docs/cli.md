@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Instar CLI reference for check, lint, format, settings, server, and assets. Select inputs, run watch mode, override project settings, and interpret exit codes in CI.
 ---
 
 Run `instar` from the root of your Luau project. Use `instar --help` to list commands and `instar lint --help` to see the options for a specific command.

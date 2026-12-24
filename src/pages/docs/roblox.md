@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Use Instar with Rojo project files, Roblox types, and sourcemaps in a Luau workspace.
 ---
 
 Instar reads [Rojo](https://rojo.space/) project files to connect files on disk to instances in the Roblox data model. That lets the language server follow project paths and offer completions for child instances.

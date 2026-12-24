@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site }) =>
 
 ## Guides
 
-${guides.map(({ title, path }) => `- [${title}](${new URL(path, site)})`).join("\n")}
+${guides.map(({ title, description, path }) => `- [${title}](${new URL(path, site)}): ${description}`).join("\n")}
 
 ## Reference
 

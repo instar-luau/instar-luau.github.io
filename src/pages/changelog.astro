@@ -12,13 +12,7 @@ if (!entry) {
 const { Content, headings } = await render(entry);
 ---
 
-<Guide
-  headings={headings}
-  frontmatter={{
-    description:
-      "Instar releases, including Luau language server improvements, new CLI features, and fixes.",
-  }}
->
+<Guide headings={headings}>
   <p>
     <a href="https://github.com/instar-luau/instar/releases/latest">Download the latest release</a>
     {" or "} <a href="/docs/">install Instar</a>. Each version links to the changes in that release.

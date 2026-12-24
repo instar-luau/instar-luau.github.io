@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Complete instar.toml and LSP reference for Luau. Find defaults, valid values, and examples for checking, formatting, lint rules, imports, Roblox, and editor settings.
 ---
 
 Instar works without a settings file. Add `instar.toml` to the project root for choices that Instar cannot work out from your code, and the CLI and the language server both follow it:

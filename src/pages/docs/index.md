@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Install the Instar CLI on macOS, Linux, or Windows, then check, lint, and format your first Luau file.
 ---
 
 Instar checks types, lints, and formats [Luau](https://luau.org/) files. Choose one installation method for the command line. For VS Code, the [Instar extension](/docs/editors/#vs-code) includes the language server.

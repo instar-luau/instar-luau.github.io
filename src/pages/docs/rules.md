@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Every Instar lint rule, including Luau diagnostics, Roblox checks, automatic fixes, and suppression directives.
 ---
 
 [Configure rules](/docs/configuration/#linting) by exact, case-sensitive name. The [default](#default) rules look for likely mistakes. Turn on the [optional](#optional) ones by name, or all of them with `preset = "all"`.

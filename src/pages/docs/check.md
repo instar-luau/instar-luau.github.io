@@ -1,6 +1,5 @@
 ---
 layout: ../../layouts/Guide.astro
-description: Type check Luau files with Instar, choose strict mode, and rerun diagnostics when files change.
 ---
 
 Run `instar check` in the project folder. Pass a file or folder to narrow the check, or add `--watch` to keep checking as you work.

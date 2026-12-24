@@ -7,16 +7,15 @@ import Page from "./Page.astro";
 
 interface Props {
   headings: MarkdownHeading[];
-  frontmatter: { description: string };
 }
 const sections = Astro.props.headings.filter((heading) => heading.depth === 2);
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 const index = guides.findIndex((guide) => guide.path === current);
-const { title } = guides[index];
+const { title, headline, description } = guides[index];
 const next = guides[index + 1];
 ---
 
-<Page title={`${title} | Instar for Luau`} description={Astro.props.frontmatter.description}>
+<Page title={`${headline} | Instar`} description={description}>
   <div class="wrap guide">
     <nav aria-label="Guides">
       {guides.map((guide) => (
