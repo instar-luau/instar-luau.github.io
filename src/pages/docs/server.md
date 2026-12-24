@@ -32,6 +32,27 @@ When a name is missing, the server can suggest a matching module or exported mem
 
 New imports look like the ones in your code: `local` or `const`, and quoted paths or Roblox instances. To settle it for the project, or to hide some modules, use [`[imports]`](/docs/configuration/#imports) in `instar.toml`.
 
+For code you pasted, use the quick fix on a missing name to import it. **Add missing imports** adds every import that has one best match. To run it when you save, add `source.addMissingImports` to your editor's save actions.
+
+Where Roblox expects an enum, such as after `part.Material =`, the server suggests full values like `Enum.Material.Plastic`. In the goals of `TweenService:Create`, it suggests the properties of the instance that can be tweened.
+
+## Quick fixes
+
+- **Misspelled names:** correct a property, method, variable, type, class, or service, such as `part.Transparancy` or `Instance.new("Partt")`.
+- **Deprecated calls:** replace a call such as `wait()` with the function that its deprecation recommends.
+
+## Refactoring
+
+Open the code actions menu on these:
+
+| Selection                | Action                                                            |
+| ------------------------ | ----------------------------------------------------------------- |
+| An expression            | **Extract to variable** or **Extract to function**                |
+| Whole statements         | **Extract to function**, with the parameters and results it needs |
+| A variable, no selection | **Inline** its value and remove the declaration                   |
+
+An action is missing when it could change what the code does, such as extracting a `return` from the middle of a function.
+
 ## Inlay hints
 
 Instar can display inferred types for variables, parameters, and return values, and label arguments at call sites. To keep type hints but hide argument names, set `hints.parameters` to `false` in the [editor settings](/docs/configuration/#editor-settings).

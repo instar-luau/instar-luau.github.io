@@ -20,15 +20,15 @@ For a `.lua` file, choose **Luau** as its language mode. If the workspace uses L
 
 Use [instar.toml](/docs/configuration/) for settings shared with the CLI. In VS Code settings, search for **Instar** to change editor preferences by folder. To override the bundled server, set `instar.executable` to an absolute path in **user settings**, then reload the window.
 
-| VS Code setting           | Values and default                                                              |
-| ------------------------- | ------------------------------------------------------------------------------- |
-| `instar.executable`       | Absolute path to the server; leave blank for the bundled version.               |
-| `instar.diagnostics`      | `open` (default) or `project`.                                                  |
-| `instar.imports`          | `all` (default), `modules`, or `off`.                                           |
-| `instar.snippets`         | `true` by default. Place the cursor between parentheses when completing a call. |
-| `instar.hints.types`      | `true` by default. Show inferred types of variables and parameters.             |
-| `instar.hints.parameters` | `true` by default. Show parameter names at call sites.                          |
-| `instar.hints.returns`    | `true` by default. Show inferred return types.                                  |
+| VS Code setting           | Values and default                                                         |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `instar.executable`       | Absolute path to the server; leave blank for the bundled version.          |
+| `instar.diagnostics`      | `open` (default) or `project`.                                             |
+| `instar.imports`          | `all` (default), `modules`, or `off`.                                      |
+| `instar.snippets`         | `true` by default. Fill in arguments and callbacks when completing a call. |
+| `instar.hints.types`      | `true` by default. Show inferred types of variables and parameters.        |
+| `instar.hints.parameters` | `true` by default. Show parameter names at call sites.                     |
+| `instar.hints.returns`    | `true` by default. Show inferred return types.                             |
 
 See [editor settings](/docs/configuration/#editor-settings) for the same settings in other editors. For Roblox, open the [root folder of your game](/docs/roblox/).
 

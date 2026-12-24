@@ -321,7 +321,7 @@ These only change what you see, so each person sets them in their own editor. Al
 | ------------------ | ------- | -------- | ---------------------------------------------------------------- |
 | `diagnostics`      | String  | `"open"` | `"open"` files only, or every file in the `"project"`.           |
 | `imports`          | String  | `"all"`  | Suggest `"all"` imports, only `"modules"`, or turn them `"off"`. |
-| `snippets`         | Boolean | `true`   | Place the cursor between parentheses when completing a call.     |
+| `snippets`         | Boolean | `true`   | Fill in arguments and callbacks when completing a call.          |
 | `hints.types`      | Boolean | `true`   | Show inferred types of variables and parameters.                 |
 | `hints.parameters` | Boolean | `true`   | Show parameter names at call sites.                              |
 | `hints.returns`    | Boolean | `true`   | Show inferred return types of functions.                         |
