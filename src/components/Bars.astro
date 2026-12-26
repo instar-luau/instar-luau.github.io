@@ -3,12 +3,13 @@ import type { Entry } from "../benchmarks";
 
 interface Props {
   entries: Entry[];
+  compact?: boolean;
 }
-const { entries } = Astro.props;
+const { entries, compact = false } = Astro.props;
 const longest = Math.max(...entries.map((entry) => entry.value));
 ---
 
-<ul>
+<ul class:list={{ compact }}>
   {entries.map(({ tool, value, text, memory }) => (
     <li class:list={{ own: tool === "Instar" }}>
       <span>{tool}</span>
@@ -16,7 +17,7 @@ const longest = Math.max(...entries.map((entry) => entry.value));
         <span style={{ width: `${(value / longest) * 100}%` }}></span>
       </span>
       <span class="number">{text}</span>
-      <span class="number memory">{memory}</span>
+      {!compact && <span class="number memory">{memory}</span>}
     </li>
   ))}
 </ul>
@@ -67,5 +68,18 @@ const longest = Math.max(...entries.map((entry) => entry.value));
       gap: 0.5rem;
       font-size: 0.875rem;
     }
+  }
+  .compact li {
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 0.5rem;
+    padding-block: 0.2rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .compact .bar {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .compact .bar span {
+    height: 0.25rem;
   }
 </style>

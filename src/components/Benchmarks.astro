@@ -1,6 +1,4 @@
 ---
-import { ArrowRight } from "@lucide/astro";
-
 import { command, editing, report } from "../benchmarks";
 import Bars from "./Bars.astro";
 
@@ -10,57 +8,55 @@ const charts = [
   { title: "Type checking", entries: command(project, "check") },
   { title: "Linting", entries: command(project, "lint") },
   { title: "Formatting", entries: command(project, "format") },
-  { title: "Completion while typing", entries: editing(project, "completion") },
+  { title: "Completion", entries: editing(project, "completion") },
 ];
 ---
 
 <section aria-labelledby="benchmarks">
   <h2 id="benchmarks">Benchmarks</h2>
   <p>
-    Median time and peak memory on <a href={project.repository}>{project.name}</a>, a Roblox admin
-    system with {project.files.toLocaleString("en")} files. Shorter is faster.
+    Median times on <a href={project.repository}>{project.name}</a>, a Roblox admin system with{" "}
+    {project.files.toLocaleString("en")} files. Shorter is faster.{" "}
+    <a href="/benchmarks/">See all results</a>.
   </p>
   <div class="charts">
     {charts.map(({ title, entries }) => (
       <div>
         <h3>{title}</h3>
-        <Bars entries={entries} />
+        <Bars entries={entries} compact />
       </div>
     ))}
   </div>
-  <a class="more" href="/benchmarks/">
-    All results and method <ArrowRight size="1em" aria-hidden="true" />
-  </a>
 </section>
 <style>
   section {
-    padding-block: clamp(2rem, 4vw, 3rem);
+    padding-block: clamp(1.5rem, 3vw, 2rem);
     border-block-start: 1px solid var(--rule);
+  }
+  h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
   }
   p {
     color: var(--quiet);
+    font-size: 0.9375rem;
     line-height: 1.6;
-    margin-top: 0.5rem;
+    margin-top: 0.35rem;
   }
   .charts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: 2rem clamp(2rem, 5vw, 4rem);
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+    margin-top: 1rem;
   }
   h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.0625rem;
+    margin: 0 0 0.25rem;
+    font-size: 0.9375rem;
     font-weight: 600;
   }
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-top: 1.5rem;
-    text-decoration: none;
-  }
-  .more:hover {
-    text-decoration: underline;
+  @media (min-width: 52rem) {
+    .charts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 </style>
