@@ -116,29 +116,20 @@ instar settings src/main.luau
 
 ## Assets
 
-To get completion and validation for `instar.toml` in your editor, run the command for your TOML tool:
-
-```sh
-instar assets --associate tombi
-```
-
-```sh
-instar assets --associate taplo
-```
-
-To generate a schema that matches the installed CLI:
+To generate a schema for `instar.toml` that matches the installed CLI:
 
 ```sh
 instar assets --generate schema --output assets
 ```
 
-| Option             | Effect                                                                                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `--generate`       | Generate `schema`, `environments`, or both if no target is supplied. Requires `--output`.                                |
-| `--output FOLDER`  | Write generated files to this folder. Requires `--generate`.                                                             |
-| `--associate TOOL` | Configure `tombi` or `taplo` to validate `instar.toml`.                                                                  |
-| `--root PATH`      | Set the base folder for generated output and TOML tool settings.                                                         |
-| `--refresh`        | Redownload published declarations and documentation. Run this separately from generation, association, and path options. |
+| Option            | Effect                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `--generate`      | Generate `schema`, `environments`, or both if no target is supplied. Requires `--output`. |
+| `--output FOLDER` | Write generated files to this folder. Requires `--generate`.                              |
+| `--root PATH`     | Set the base folder for generated output.                                                 |
+| `--refresh`       | Redownload published declarations and documentation. Run this on its own.                 |
+
+To use the schema in your editor, see [completion in `instar.toml`](/docs/configuration/#completion-in-instartoml).
 
 ## Terminal output
 

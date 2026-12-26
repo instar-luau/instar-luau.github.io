@@ -303,15 +303,13 @@ A `.json` file documents declarations. Use `@project/global/` for values and `@p
 
 ## Completion in `instar.toml`
 
-Run `instar assets --associate tombi` or `instar assets --associate taplo` in the project root to associate `**/instar.toml` with the published schema.
+Put this line at the top of `instar.toml`, followed by a blank line. Tombi and Taplo both read it:
 
-To validate against the installed version, generate `assets/schema.json` and point your TOML editor to it in the same command:
-
-```sh
-instar assets --generate schema --output assets --associate tombi
+```toml
+#:schema https://instar-luau.github.io/schema.json
 ```
 
-For Taplo, replace `tombi` with `taplo`. Leave off `--associate` to generate the file without changing TOML editor settings. See [asset management](/docs/cli/#assets) for generation targets and cache refresh.
+To validate against the installed version, [generate the schema](/docs/cli/#assets) and use its path instead, such as `./assets/schema.json`.
 
 ## Editor settings
 
