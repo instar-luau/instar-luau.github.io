@@ -10,11 +10,13 @@ import { Copy } from "@lucide/astro";
 </template>
 <script>
   const controls = document.querySelector<HTMLTemplateElement>("#copy-controls")!;
+
   for (const block of document.querySelectorAll<HTMLElement>(".command, article pre")) {
     const code = block.querySelector("code")!;
     const fragment = document.importNode(controls.content, true);
     const button = fragment.querySelector("button")!;
     const feedback = fragment.querySelector("output")!;
+
     if (block instanceof HTMLPreElement) {
       const snippet = document.createElement("div");
       snippet.className = "snippet";
@@ -24,9 +26,12 @@ import { Copy } from "@lucide/astro";
       button.setAttribute("aria-label", "Copy install command");
       block.append(fragment);
     }
+
     let timeout: number;
+
     button.addEventListener("click", async () => {
       window.clearTimeout(timeout);
+
       try {
         await navigator.clipboard.writeText(code.textContent);
         feedback.value = "Copied";
@@ -34,6 +39,7 @@ import { Copy } from "@lucide/astro";
         window.getSelection()?.selectAllChildren(code);
         feedback.value = "Copy the selected text manually.";
       }
+
       timeout = window.setTimeout(() => {
         feedback.value = "";
       }, 4000);

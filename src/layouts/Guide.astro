@@ -8,6 +8,7 @@ import Page from "./Page.astro";
 interface Props {
   headings: MarkdownHeading[];
 }
+
 const sections = Astro.props.headings.filter((heading) => heading.depth === 2);
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 const index = guides.findIndex((guide) => guide.path === current);

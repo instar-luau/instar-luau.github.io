@@ -4,6 +4,7 @@ interface Props {
   label: string;
   names: string[];
 }
+
 const { id, label, names } = Astro.props;
 ---
 
@@ -27,6 +28,7 @@ const { id, label, names } = Astro.props;
 <script>
   for (const list of document.querySelectorAll('[role="tablist"]')) {
     const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+
     function activate(active: HTMLButtonElement) {
       for (const tab of tabs) {
         const selected = tab === active;
@@ -35,8 +37,10 @@ const { id, label, names } = Astro.props;
         document.getElementById(tab.getAttribute("aria-controls")!)!.hidden = !selected;
       }
     }
+
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => activate(tab));
+
       tab.addEventListener("keydown", (event) => {
         const targets: Record<string, number> = {
           Home: 0,
@@ -44,8 +48,11 @@ const { id, label, names } = Astro.props;
           ArrowRight: (index + 1) % tabs.length,
           ArrowLeft: (index + tabs.length - 1) % tabs.length,
         };
+
         const target = targets[event.key];
+
         if (target === undefined) return;
+
         event.preventDefault();
         activate(tabs[target]);
         tabs[target].focus();

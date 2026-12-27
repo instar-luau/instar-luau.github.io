@@ -7,6 +7,7 @@ const demos = [
     file: "terminal",
     width: 1280,
     height: 880,
+
     description:
       "Instar finds a type error and two lint warnings in a small Roblox game, fixes one, formats the files, and rechecks as they change.",
   },
@@ -15,6 +16,7 @@ const demos = [
     file: "editor",
     width: 1440,
     height: 900,
+
     description:
       "In Mitos, Instar shows type errors and hover documentation, renames a function across files, completes a property, and imports a module.",
   },
@@ -52,6 +54,7 @@ const demos = [
       (entries) => {
         for (const { target, isIntersecting } of entries) {
           const video = target as HTMLVideoElement;
+
           if (isIntersecting) {
             video.play().catch(() => {});
           } else {
@@ -61,6 +64,7 @@ const demos = [
       },
       { threshold: 0.4 },
     );
+
     for (const video of document.querySelectorAll("video")) observer.observe(video);
   }
 </script>

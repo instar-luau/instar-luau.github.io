@@ -10,29 +10,37 @@ const sections = [
   {
     slug: "type-checking",
     text: "Type checking",
+
     description:
       "Both tools use Luau's new type solver and types for the whole Roblox API. luau-lsp needs a sourcemap from Rojo, so making it is part of its time. Instar checks files in parallel, while luau-lsp checks one at a time. That is faster, but uses more memory because several files are in memory at once.",
+
     entries: projects.map((project) => command(project, "check")),
   },
   {
     slug: "linting",
     text: "Linting",
+
     description:
       "All three linters run only the 13 rules that they have in common. On a project as small as Fusion, much of the time is startup, and Instar takes longer to start because it includes Luau's type checker.",
+
     entries: projects.map((project) => command(project, "lint")),
   },
   {
     slug: "formatting",
     text: "Formatting",
+
     description:
       "Each formatter checks files that it has already formatted, which is what happens in CI. Larvae leaves one file in Fusion and five in Adonis as they were, because it cannot format them.",
+
     entries: projects.map((project) => command(project, "format")),
   },
   {
     slug: "first-hover",
     text: "First hover",
+
     description:
       "From starting the language server to a hover with a type. Rojo runs next to luau-lsp, as it does in VS Code, and counts toward its memory here and below.",
+
     entries: projects.map((project) => editing(project, "opening")),
   },
   {

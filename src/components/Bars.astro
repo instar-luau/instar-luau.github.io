@@ -5,6 +5,7 @@ interface Props {
   entries: Entry[];
   compact?: boolean;
 }
+
 const { entries, compact = false } = Astro.props;
 const longest = Math.max(...entries.map((entry) => entry.value));
 ---
